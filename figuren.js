@@ -7,7 +7,9 @@ const KOEPFE={
  // Braiden: breite Stirn, weit auseinanderstehende Augen, runde breite Nase, volle Lippen, kurze dichte Locken
  braiden:{haut:'#86492a',breit:.452,hoch:.535,schmal:-.04,backe:.07,kinn:.045,auge:.096,augX:.188,augY:-.005,lid:.66,blick:.035,iris:'#38190a',braue:.0115,brauH:.15,brauB:.016,brauS:[0,0],nase:1.36,nasY:-.178,mund:'zu',munY:-.318,mw:.15,mh:.05,schief:.004,lippe:.0175,haar:'kurz',ohrY:-.15,ohr:1.28},
  // Nilah: schmales Gesicht, hohe runde Stirn, lachende Augen, breites Strahlen, große Lockenkugel am Hinterkopf
- nilah:{haut:'#8f5230',breit:.438,hoch:.54,schmal:.1,backe:.075,kinn:.03,auge:.108,augX:.186,augY:-.005,lid:.66,ulid:.5,blick:.03,iris:'#4a2411',braue:.0115,brauH:.165,brauB:.03,brauS:[0,0],nase:1.16,nasY:-.182,mund:'strahlen',munY:-.272,mw:.158,mh:.088,schief:0,lippe:.0125,lippU:1.65,haar:'puff',wimper:1,ohrY:-.12,ohr:1.1}
+ nilah:{haut:'#8f5230',breit:.438,hoch:.54,schmal:.1,backe:.075,kinn:.03,auge:.108,augX:.186,augY:-.005,lid:.66,ulid:.5,blick:.03,iris:'#4a2411',braue:.0115,brauH:.165,brauB:.03,brauS:[0,0],nase:1.16,nasY:-.182,mund:'strahlen',munY:-.272,mw:.158,mh:.088,schief:0,lippe:.0125,lippU:1.65,haar:'puff',wimper:1,ohrY:-.12,ohr:1.1},
+ // Mama Michelle: ovales Gesicht, ruhiger Blick, geschwungene Brauen, Nasenring, lange braun-blonde Locken
+ michelle:{haut:'#bd7a52',breit:.425,hoch:.505,schmal:.15,backe:.04,kinn:.05,auge:.092,augX:.176,augY:-.02,lid:.9,blick:.02,iris:'#6b5a30',braue:.0155,brauF:'#2e1a10',brauH:.142,brauB:.034,brauS:[0,0],nase:.84,nasY:-.182,mund:'zu',munY:-.305,mw:.125,mh:.06,schief:.004,laecheln:.05,lippe:.0205,lippF:'#cf7468',haar:'mama',wimper:1,ohrY:-.12,ohr:.45,ring:1,lebt:1}
 };
 function Figuren(T){
 const V=(x,y,z)=>new T.Vector3(x,y,z);
@@ -27,7 +29,7 @@ const tausch=(g,ohne=[])=>{const b=back(g,ohne);for(const c of [...g.children])i
 // ---------- Kopf
 const baueKopf=o=>{
  let seed=o.seed||7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- const h=new T.Group(),add=(g,m,x=0,y=0,z=0)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);h.add(q);return q},ku=new T.SphereGeometry(1,28,20);
+ const h=new T.Group(),LG=new T.Group(),MG=[];let wo=h;const add=(g,m,x=0,y=0,z=0)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);wo.add(q);return q},ku=new T.SphereGeometry(1,28,20);
  const H=(m,x,y,z,a,b,c)=>{const q=add(ku,m,x,y,z);q.scale.set(a,b,c);return q};
  const hautC=hell(o.haut,.4),haut=mat('#fff',{vertexColors:true,roughness:.62,envMapIntensity:.15}),hautM=mat(hautC,{roughness:.62,envMapIntensity:.15}),
   naseM=mat(hautC.clone().lerp(new T.Color('#b4552f'),.22),{roughness:.55,envMapIntensity:.15}),dunkel=mat('#0c0705',{roughness:.45,envMapIntensity:.5}),weiss=mat('#fffdf8',{roughness:.25,envMapIntensity:.4}),
@@ -52,14 +54,17 @@ const baueKopf=o=>{
   for(const [u,v,q] of [[-.32,.36,.2],[.26,-.3,.1]]){const p=new T.Mesh(ku,glanz);p.position.set(u*R,v*R,-Math.sqrt(1-u*u-v*v)*R*1.02);p.scale.set(q*R,q*R,q*R*.4);bl.add(p)}
   if(o.lid){const l=new T.Mesh(new T.SphereGeometry(R*1.06,28,14,0,6.2832,0,o.lid),hautM);l.rotation.x=-.42;e.add(l)}
   if(o.ulid){const l=new T.Mesh(new T.SphereGeometry(R*1.05,28,14,0,6.2832,0,o.ulid),hautM);l.rotation.x=Math.PI+.4;e.add(l)}
+  if(o.lebt){const b=new T.Group();b.position.copy(e.position);b.rotation.copy(e.rotation);b.scale.copy(e.scale);LG.add(b);const l=new T.Mesh(new T.SphereGeometry(R*1.085,28,18,0,6.2832,0,2.05),hautM);l.rotation.x=-.75;b.add(l);const q=new T.Mesh(new T.TorusGeometry(R*1.02,.011,8,30,2.5),dunkel);q.rotation.set(.35,0,-Math.PI/2-1.25);q.position.z=-R*.36;b.add(q)}
   // Wimpernkranz am oberen Augenrand
   const wa=o.wimper?2.5:2.2,wr=R*.95,ra=new T.Mesh(new T.TorusGeometry(wr,o.wimper?.0125:.009,8,36,wa),dunkel);ra.position.z=-R*.4;ra.rotation.z=Math.PI/2-wa/2-.12*x;e.add(ra);
   if(o.wimper)for(let i=0;i<4;i++){const w=1.02-i*.27,q=new T.Mesh(new T.ConeGeometry(.0095,.052,6),dunkel),n=V(Math.cos(w)*x,Math.sin(w),-.55).normalize();q.position.set(Math.cos(w)*wr*x,Math.sin(w)*wr,-R*.42).addScaledVector(n,.022);q.quaternion.setFromUnitVectors(V(0,1,0),n);e.add(q)}
   // Braue
-  const s=o.brauS[x<0?0:1],yb=o.augY+o.brauH+s;const B=[[.085,yb+.004],[.135,yb+o.brauB*.8],[.2,yb+o.brauB*.85],[.262,yb-.03]].map(([u,v])=>auf(u*x*(o.augX/.172),v,.004)),b=strich(B,o.braue,dunkel);
+  const s=o.brauS[x<0?0:1],yb=o.augY+o.brauH+s;const B=[[.085,yb+.004],[.135,yb+o.brauB*.8],[.2,yb+o.brauB*.85],[.262,yb-.03]].map(([u,v])=>auf(u*x*(o.augX/.172),v,.004)),b=strich(B,o.braue,o.brauF?mat(o.brauF,{roughness:.8}):dunkel);
  }
  // Nase
  {const n=o.nase,y=o.nasY,p=auf(0,y);H(naseM,0,y+.003,p.z-.012,.056*n,.05*n,.058);for(const x of [-1,1]){H(naseM,.042*n*x,y-.012,p.z+.004,.032*n,.028*n,.034);H(ringM,.021*n*x,y-.012-.022*n,p.z-.028,.009,.005,.01)}}
+ if(o.ring){const p=auf(-.04*o.nase,o.nasY),q=add(new T.TorusGeometry(.03,.0062,10,26),mat('#e9edf2',{roughness:.18,metalness:.9,envMapIntensity:2}),-.056*o.nase,o.nasY-.022,p.z-.012);q.rotation.y=.95}
+ const mund=o=>{
  // Mund: Ober- und Unterkante als Kurven, dazwischen Zähne und Zunge
  if(o.mund=='zu'){const W=o.mw,yl=u=>o.munY+(o.laecheln||.034)*u*u+o.schief*u,wulst=(f,rf,ab)=>{const c=new T.CatmullRomCurve3(Array.from({length:19},(_,i)=>{const u=i/9-1;return auf(u*W,f(u),ab)})),N=44,g=new T.TubeGeometry(c,N,1,10),p=g.attributes.position;for(let i=0;i<=N;i++){const q=c.getPointAt(i/N),k=rf(i/N*2-1);for(let j=0;j<=10;j++){const n=i*11+j;p.setXYZ(n,q.x+(p.getX(n)-q.x)*k,q.y+(p.getY(n)-q.y)*k,q.z+(p.getZ(n)-q.z)*k*.85)}}g.computeVertexNormals();add(g,lippM)};
   wulst(u=>yl(u)+.011*(1-u*u),u=>.002+o.lippe*.72*Math.max(0,1-u*u)**.8,-.003);wulst(u=>yl(u)-.017*Math.max(0,1-u*u)**.7,u=>.002+o.lippe*1.12*Math.max(0,1-u*u)**.9,-.001);
@@ -69,14 +74,27 @@ const baueKopf=o=>{
    for(let j=0;j<K;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;I.push(a,a+1,b,b,a+1,b+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(P.length/3*2),2));g.setIndex(I);g.computeVertexNormals();m.side=T.DoubleSide;add(g,m)};
   feld(1,0,1,.004,mundM);feld(stra?.93:.9,.05,lach?.42:stra?.72:.62,.0085,zahnM);if(lach)feld(.55,.72,.97,.0075,zungeM);
   const L=f=>Array.from({length:15},(_,i)=>{const u=i/7-1;return auf(u*W,f(u),.004)});strich(L(yo),o.lippe,lippM,40);strich(L(yu),o.lippe*(o.lippU||1.15),lippM,40);
-  for(const x of [-1,1]){const p=auf(x*(W+.012),yo(x)+.004);H(naseM,p.x,p.y,p.z+.004,.009,.011,.009)}}
+  for(const x of [-1,1]){const p=auf(x*(W+.012),yo(x)+.004);H(naseM,p.x,p.y,p.z+.004,.009,.011,.009)}}};
+ if(o.lebt)for(const a of [{},{mund:'offen',mh:.045,mw:.092},{mund:'offen',mh:.098,mw:.105},{mund:'strahlen',mw:.142,mh:.066,lippe:.013,lippU:1.6}]){wo=new T.Group();MG.push(wo);mund({...o,...a})}else mund(o);wo=h;
  // Haare: viele kleine Spirallocken über einer dunklen Kappe
- const Z=o.haar=='zopf',OB=o.haar=='oben',KU=o.haar=='kurz',WI=o.haar=='wild',PF=o.haar=='puff';
- if(Z){H(dunkel,0,.085,.075,.495,.475,.475);H(dunkel,0,.4,.5,.12,.13,.13)}else if(OB)H(dunkel,0,.12,.1,.49,.5,.47);else if(KU)H(dunkel,0,.155,.15,.47,.475,.47);else if(WI)H(dunkel,0,.36,.19,.58,.48,.49);else if(PF){H(dunkel,0,.17,.125,.465,.49,.465);H(dunkel,-.23,.12,1.03,.3,.31,.29);H(dunkel,-.13,.12,.62,.12,.12,.16)}else H(dunkel,0,.12,.115,.545,.5,.5);
+ const Z=o.haar=='zopf',OB=o.haar=='oben',KU=o.haar=='kurz',WI=o.haar=='wild',PF=o.haar=='puff',MA=o.haar=='mama';
+ if(MA){const b=mat('#1d0f08',{roughness:.7});H(b,0,.12,.13,.455,.45,.44);H(b,0,-.14,.32,.44,.46,.22)}else if(Z){H(dunkel,0,.085,.075,.495,.475,.475);H(dunkel,0,.4,.5,.12,.13,.13)}else if(OB)H(dunkel,0,.12,.1,.49,.5,.47);else if(KU)H(dunkel,0,.155,.15,.47,.475,.47);else if(WI)H(dunkel,0,.36,.19,.58,.48,.49);else if(PF){H(dunkel,0,.17,.125,.465,.49,.465);H(dunkel,-.23,.12,1.03,.3,.31,.29);H(dunkel,-.13,.12,.62,.12,.12,.16)}else H(dunkel,0,.12,.115,.545,.5,.5);
  class Sp extends T.Curve{constructor(a){super();this.a=a}getPoint(t){const a=t*6.283*this.a,q=.056*(1-.4*t);return V(Math.cos(a)*q,t*.19-.02,Math.sin(a)*q)}}
  const form2=[1.7,2.3].map(a=>{const c=new Sp(a),N=13,g=new T.TubeGeometry(c,N,.0265,5),p=g.attributes.position;for(let i=0;i<=N;i++){const q=c.getPointAt(i/N),k=Math.min(1,(Math.min(i,N-i)*.62+.22));for(let j=0;j<=5;j++){const n=i*6+j;p.setXYZ(n,q.x+(p.getX(n)-q.x)*k,q.y+(p.getY(n)-q.y)*k,q.z+(p.getZ(n)-q.z)*k)}}return g}),O=new T.Object3D(),L=[[],[]],oben=V(0,1,0);
- const locke=(x,y,z,d,s)=>{O.position.set(x,y,z);O.quaternion.setFromUnitVectors(oben,V(d.x+(rnd()-.5)*1.1,d.y+(rnd()-.5)*1.1,d.z+(rnd()-.5)*1.1).normalize());O.rotateY(rnd()*6);O.scale.setScalar(s*(.85+rnd()*.45));O.updateMatrix();L[L[0].length>L[1].length?1:0].push(O.matrix.clone())};
- if(WI){// weit abstehende dicke Locken
+ const FL=[[],[]];const locke=(x,y,z,d,s,c)=>{O.position.set(x,y,z);O.quaternion.setFromUnitVectors(oben,V(d.x+(rnd()-.5)*1.1,d.y+(rnd()-.5)*1.1,d.z+(rnd()-.5)*1.1).normalize());O.rotateY(rnd()*6);O.scale.setScalar(s*(.85+rnd()*.45));O.updateMatrix();const li=L[0].length>L[1].length?1:0;L[li].push(O.matrix.clone());FL[li].push(c)};
+ // Lange Korkenzieherlocken: Scheitel oben, dunkler Ansatz, blonde Spitzen, unten am breitesten
+ const mama=()=>{const lang=[1.7,2.2].map(a=>{const N=22,P=Array.from({length:N+1},(_,i)=>{const t=i/N,w=t*6.283*a,q=.062*(.45+.75*Math.sin(Math.min(1,t*1.3)*Math.PI*.66));return V(Math.cos(w)*q,t*.44,Math.sin(w)*q)}),g=new T.TubeGeometry(new T.CatmullRomCurve3(P),N,.0275,5),p=g.attributes.position;for(let i=0;i<=N;i++){const m=new T.CatmullRomCurve3(P).getPointAt(i/N),k=Math.min(1,.3+Math.min(i+2,N-i)*.2);for(let j=0;j<=5;j++){const n=i*6+j;p.setXYZ(n,m.x+(p.getX(n)-m.x)*k,m.y+(p.getY(n)-m.y)*k,m.z+(p.getZ(n)-m.z)*k)}}return g});form2.splice(0,2,...lang);
+  const wu=hell('#4a2813',.1),mi=hell('#9c6129',.16),bl=hell('#dba850',.24),hb=hell('#f5d288',.3),f=u=>{const c=new T.Color(),v=Math.max(0,Math.min(1,u+(rnd()-.5)*.42));return v<.26?c.copy(wu).lerp(mi,v/.26):v<.6?c.copy(mi).lerp(bl,(v-.26)/.34):c.copy(bl).lerp(hb,(v-.6)/.4)},
+  haengt=(x,y,z,dx,dy,dz,s,u)=>{const r=.3;O.position.set(x,y,z);O.quaternion.setFromUnitVectors(oben,V(dx+(rnd()-.5)*r,dy+(rnd()-.5)*r,dz+(rnd()-.5)*r).normalize());O.rotateY(rnd()*6);O.scale.set(s,s*(.85+rnd()*.35),s);O.updateMatrix();const i=L[0].length>L[1].length?1:0;L[i].push(O.matrix.clone());FL[i].push(f(u))};
+  // Oberkopf: vom Scheitel zur Seite und nach hinten gelegt
+  for(let i=0;i<340;i++){const y=1-(i+.5)/340*.95,a=i*2.39996,q=Math.sqrt(1-y*y),x=Math.cos(a)*q,z=Math.sin(a)*q;if(z<-.3&&y<.8)continue;const sx=x<0?-1:1;haengt(x*.47,.12+y*.485,.12+z*.46,sx*(.35+.55*Math.abs(x)),-.3-.75*(1-y),z<-.1?.4:.12+z*.45,.72,(1-y)*.3)}
+  // Haaransatz: Strähnen vom Scheitel nach außen über die Stirn
+  for(const s of [-1,1])for(let i=0;i<30;i++){const u=i/29,x=s*(.02+u*.4),y=.385-u*u*.22+(i%3)*.03,z=auf(klemmX(x,.38),Math.min(y,.42)).z;haengt(x,y,Math.min(-.05,z)-.012+(i%3)*.02,s*(.95-.5*u),.3-u*.75,.42-u*.3,.52,.02+u*.2)}
+  // Mähne in Lagen, hängt rund um den Kopf, unten am breitesten, vorn bleibt das Gesicht frei
+  for(let k=0;k<8;k++){const y=.34-k*.115,R=.46+k*.03-(k>5?(k-5)*.02:0),n=44+k*6;for(let i=0;i<n;i++){const w=(i+rnd()*.7)/n*Math.PI*2,x=Math.sin(w),z=-Math.cos(w);if(z<-.5)continue;const R2=R*(.86+rnd()*.22);if(z<.1&&Math.abs(x)*R2<.4)continue;haengt(x*R2*1.08,y+rnd()*.07,.12+z*R2*.86,x*.17,-1,z*.12,.9+rnd()*.25,.16+k*.095)}}
+  // dichte Vorhänge vorn neben den Wangen
+  for(const s of [-1,1])for(let i=0;i<46;i++){const u=i/45;haengt(s*(.415+u*.05+rnd()*.17),.27-u*.7,-.16-rnd()*.16+u*.05,s*.12,-1,-.05,.92,.2+u*.62)}};
+ if(MA)mama();else if(WI){// weit abstehende dicke Locken
   for(let i=0;i<620;i++){const y=1-2*(i+.5)/620,a=i*2.39996,q=Math.sqrt(1-y*y),d=V(Math.cos(a)*q,y,Math.sin(a)*q),px=d.x*.68,py=.36+d.y*.57,pz=.19+d.z*.58;if(py<-.27||pz<-.1&&py<.42-Math.abs(px)*.35||Math.abs(px)<.53&&pz<.04&&py<.2)continue;const k=.9+rnd()*.17;locke(px*k,.36+d.y*.57*k,.19+d.z*.58*k,d,1.22)}
   for(let i=0;i<26;i++){const u=i/25*2-1,w=u*1.25,y=.445-Math.abs(u)**2*.2-Math.exp(-u*u*30)*.075+(i%2)*.05;locke(Math.sin(w)*.52,y,-Math.cos(w)*.39+.05,V(Math.sin(w)*.6+(i%2?.5:-.5),-.15,-Math.cos(w)),1.25)}
   for(const x of [-1,1])for(let i=0;i<12;i++)locke(x*(.53+rnd()*.09),.3-i*.044,.0+rnd()*.16,V(x,.05,-.3),1.1)}
@@ -93,13 +111,14 @@ const baueKopf=o=>{
   else{const R=.5+rnd()*.12;locke(d.x*R*1.08,.13+d.y*R,.12+d.z*R,d,1.05)}}}
  // Haaransatz über der Stirn dicht machen
  if(KU){for(let i=0;i<15;i++){const w=(i/14*2-1)*1.12,y=.425-Math.abs(i/7-1)**3*.14+(i%2)*.04;locke(Math.sin(w)*.45,y,-Math.cos(w)*.42+.03,V(Math.sin(w)*.5+(i%2?.6:-.6),-.2,-Math.cos(w)),1.4)}for(const x of [-1,1])for(let i=0;i<9;i++)locke(x*(.455+rnd()*.02),.34-i*.046,-.15+i*.012+rnd()*.05,V(x,.1,-.4),.82)}
- else if(!WI&&!PF)for(let i=0;i<58;i++){const u=i/57*2-1,w=u*1.32,y=(Z?.31:.285)-Math.abs(u)**2.2*(Z?.2:.26)+rnd()*.05,r=Z?.455:.49;locke(Math.sin(w)*r*1.02,y,-Math.cos(w)*r*.86+.035,V(Math.sin(w),.35,-Math.cos(w)*.7),Z?.55:.82)}
+ else if(!WI&&!PF&&!MA)for(let i=0;i<58;i++){const u=i/57*2-1,w=u*1.32,y=(Z?.31:.285)-Math.abs(u)**2.2*(Z?.2:.26)+rnd()*.05,r=Z?.455:.49;locke(Math.sin(w)*r*1.02,y,-Math.cos(w)*r*.86+.035,V(Math.sin(w),.35,-Math.cos(w)*.7),Z?.55:.82)}
  if(Z){for(let i=0;i<300;i++){const y=1-2*(i+.5)/300,a=i*2.39996,q=Math.sqrt(1-y*y),R=.2+rnd()*.09;locke(Math.cos(a)*q*R*1.15,.62+y*R,.56+Math.sin(a)*q*R,V(Math.cos(a)*q,y,Math.sin(a)*q),.95)}H(dunkel,0,.62,.56,.24,.21,.22);
   const g=add(new T.TorusGeometry(.12,.055,12,26),mat('#e8284a',{roughness:.6}),0,.47,.44);g.rotation.x=1.05;
   for(const x of [-1,1])for(let i=0;i<7;i++)locke(.44*x+rnd()*.03*x,.12-i*.062,-.13+rnd()*.03,V(x*.4,-1,-.2),.62)}
  const farb=['#080504','#120a07','#1d110a','#040303'].map(c=>hell(c,.16)),hm=mat('#fff',{roughness:.42,envMapIntensity:.7});
- L.forEach((l,i)=>{const m=new T.InstancedMesh(form2[i],hm,l.length);l.forEach((x,j)=>{m.setMatrixAt(j,x);m.setColorAt(j,farb[rnd()*4|0])});m.castShadow=false;m.receiveShadow=true;h.add(m)});
- return back(h)};
+ L.forEach((l,i)=>{const m=new T.InstancedMesh(form2[i],hm,l.length);l.forEach((x,j)=>{m.setMatrixAt(j,x);m.setColorAt(j,FL[i][j]||farb[rnd()*4|0])});m.castShadow=false;m.receiveShadow=true;h.add(m)});
+ if(!o.lebt)return back(h);
+ const g=back(h),ha=new T.Group();for(const q of [...g.children])if(q.isInstancedMesh)ha.add(q);g.add(ha,LG,...MG);for(const q of [LG,...MG])tausch(q);LG.visible=false;MG.forEach((q,i)=>q.visible=!i);g.userData={lid:LG,mund:MG,haar:ha};return g};
 return {baueKopf,back,tausch,mat,hell}}
 
 // Licht von allen Seiten für glänzende Flächen
@@ -135,6 +154,31 @@ const baueFigur=o=>{const f=(x,d,r)=>x?.isMaterial?x:mat(x||d,{roughness:r}),g=n
  const pom=o.pom?A.map(([,u])=>{const p=pompon();p.position.set(0,-.36,0);u.add(p);return p}):null;
  g.scale.setScalar(o.gr);return{g,piv,k,oben,kopf,B,A,pom,gr:o.gr,ph:0,phi:.5,land:0,dreh:0,name:o.name,glieder:[g,piv,k,oben,kopf,...B.flat(),...A.flat(),...(pom||[])]}};
 
+// ---------- Mama Michelle: erwachsene Maße, schwarze Teddyjacke, Jeans, Stiefeletten
+const baueMama=(kopfO,gr)=>{const g=new T.Group(),piv=new T.Group(),k=new T.Group(),oben=new T.Group();g.add(piv);piv.position.y=1.05;piv.add(k);k.position.y=-1.05;k.add(oben);oben.position.y=.95;
+ const ja=mat('#0a090c',{roughness:1}),je=mat('#213f68',{roughness:.9}),jd=mat('#1a3150',{roughness:.9}),ha=mat(hell(kopfO.haut,.4),{roughness:.62,envMapIntensity:.15}),sh=mat('#f3e9da',{roughness:.9}),le=mat('#3a1f10',{roughness:.5}),so=mat('#2a1a12',{roughness:.8}),si=mat('#e9edf2',{roughness:.2,metalness:.9,envMapIntensity:2});
+ // Teddyfell: viele kleine Flauschkugeln auf der Oberfläche
+ const fk=new T.ConeGeometry(.62,2.6,5,1,true).translate(0,.7,0),oy=V(0,1,0),fm=mat('#fff',{roughness:1,envMapIntensity:.5}),O=new T.Object3D(),fc=['#0c0b0f','#141218','#08070a','#1c1a21'].map(c=>hell(c,.03));let s0=5;const r=()=>(s0=(s0*16807)%2147483647)/2147483647;
+ const fell=(P,p,gr2=.026)=>{const m=new T.InstancedMesh(fk,fm,P.length);P.forEach((q,i)=>{O.position.set(q[0],q[1],q[2]);O.quaternion.setFromUnitVectors(oy,V(q[3]+(r()-.5)*1.3,(q[4]||0)-.55+(r()-.5)*1.1,q[5]+(r()-.5)*1.3).normalize());O.scale.setScalar(gr2*(.8+r()*.5));O.updateMatrix();m.setMatrixAt(i,O.matrix);m.setColorAt(i,fc[r()*4|0])});m.castShadow=false;m.receiveShadow=true;p.add(m)};
+ const prof=[[.292,-.1],[.288,0],[.248,.14],[.243,.24],[.272,.38],[.268,.47],[.19,.565],[.105,.62]],rad=y=>{for(let i=1;i<prof.length;i++)if(y<=prof[i][1]){const [a,b]=prof[i-1],[c,d]=prof[i],u=(y-b)/(d-b);return a+(c-a)*u}return .1};
+ mesh(new T.LatheGeometry([[0,-.1],...prof,[0,.63]].map(q=>new T.Vector2(...q)),32),ja,0,0,0,oben).scale.z=.8;
+ {const P=[];for(let i=0;i<2300;i++){const y=-.1+.71*(i+.5)/2300,a=i*2.39996,R=rad(y),x=Math.sin(a)*R,z=Math.cos(a)*R*.8;if(z<0&&y>.3&&Math.abs(x)<(y-.3)*.42)continue;P.push([x,y,z,x/R,.1,z/R])}fell(P,oben)}
+ // Ausschnitt mit hellem Shirt, Kragen, Hals und Knopf
+ kugel(sh,0,.4,-.155,.1,.19,.066,oben);kugel(ha,0,.535,-.125,.082,.085,.055,oben);
+ mesh(new T.CylinderGeometry(.088,.1,.2,20),ha,0,.67,.0,oben);
+ {const P=[];for(let i=0;i<620;i++){const w=.62+(i/620)*(Math.PI*2-1.24),q=r()*6.28;P.push([-Math.sin(w)*(.165+Math.cos(q)*.045),.585+Math.sin(q)*.05-Math.max(0,Math.cos(w))*.1,-Math.cos(w)*(.15+Math.cos(q)*.045),-Math.sin(w)*Math.cos(q),Math.sin(q)+.4,-Math.cos(w)*Math.cos(q)])}fell(P,oben)}
+ {const b=mesh(new T.CylinderGeometry(.026,.026,.014,18),si,-.075,.26,-.215,oben);b.rotation.x=Math.PI/2}
+ // Becken und Hüfte, etwas runder als die Taille
+ kugel(je,0,-.075,.015,.288,.175,.232,oben);for(const x of [-1,1])kugel(je,x*.1,-.1,.088,.172,.17,.155,oben);
+ const kopf=baueKopf(kopfO);kopf.scale.setScalar(.72);kopf.position.set(0,1.03,-.02);oben.add(kopf);
+ const kegel=(a,b,l,m,p)=>{mesh(new T.CylinderGeometry(a,b,l,20),m,0,-l/2,0,p);kugel(m,0,0,0,a,a,a,p);kugel(m,0,-l,0,b,b,b,p)};
+ const B=[-1,1].map(x=>{const a=new T.Group();a.position.set(x*.135,.86,0);k.add(a);kegel(.162,.112,.38,je,a);const u=new T.Group();u.position.y=-.38;a.add(u);kegel(.106,.078,.27,je,u);mesh(new T.CylinderGeometry(.086,.086,.05,18),jd,0,-.26,0,u);
+  mesh(new T.CylinderGeometry(.08,.092,.13,18),le,0,-.34,0,u);kugel(le,0,-.41,-.065,.088,.062,.17,u);kugel(so,0,-.452,-.065,.092,.024,.175,u);mesh(new T.CylinderGeometry(.05,.044,.06,14),so,0,-.445,.06,u);tausch(u);tausch(a,[u]);return[a,u]});
+ const A=[-1,1].map(x=>{const a=new T.Group();a.position.set(x*.262,.475,0);oben.add(a);const aerm=(l,R,p)=>{const P=[];for(let i=0;i<420;i++){const w=i*2.39996;const y=.085-(l+.065)*(i+.5)/420,R2=y>0?R*Math.sqrt(Math.max(.05,1-(y/.095)**2)):R;P.push([Math.sin(w)*R2,y,Math.cos(w)*R2,Math.sin(w),y>0?.5:0,Math.cos(w)])}fell(P,p)};kegel(.092,.08,.25,ja,a);aerm(.27,.088,a);const u=new T.Group();u.position.y=-.26;a.add(u);kegel(.082,.076,.2,ja,u);aerm(.24,.08,u);
+  kugel(ha,0,-.285,0,.056,.07,.045,u);for(let i=0;i<4;i++)kugel(ha,(i-1.5)*.026,-.355,-.004,.0145,.046,.017,u);const d=kugel(ha,-x*.055,-.29,-.022,.017,.042,.018,u);d.rotation.z=-x*.45;tausch(u);tausch(a,[u]);return[a,u]});
+ tausch(oben,[kopf,A[0][0],A[1][0]]);g.scale.setScalar(gr);
+ return{g,piv,k,oben,kopf,B,A,gr,ph:0,phi:Math.PI/2,land:0,dreh:0,name:'michelle',hebe:.1,glieder:[g,piv,k,oben,kopf,...B.flat(),...A.flat()],blinz:2,sp:0,...kopf.userData}};
+
 // ---------- Gunner, ein Jack Russell: weiß mit braunen Abzeichen, Knickohren, kurze Rute, rotes Halstuch
 const baueHund=(o={})=>{const g=new T.Group(),k=new T.Group();g.add(k);const w=mat(o.fell||'#fffaf0',{roughness:.95}),b=mat(o.fleck||'#b3652a',{roughness:.95}),n=mat('#17100c',{roughness:.25,envMapIntensity:.6}),hb=mat(o.band||'#e02434',{roughness:.4}),go=mat('#ffbe1a',{roughness:.3,emissive:'#a86a00',emissiveIntensity:.35}),zu=mat('#f0717c',{roughness:.45}),au=mat('#fff',{roughness:.25}),gl=new T.MeshBasicMaterial({color:'#fff',toneMapped:false});
  const rumpf=new T.Group();rumpf.position.y=.52;k.add(rumpf);kugel(w,0,0,.05,.205,.205,.4,rumpf);kugel(b,.06,.075,.25,.165,.14,.17,rumpf);kugel(w,0,-.015,-.21,.2,.215,.2,rumpf);tausch(rumpf);
@@ -154,6 +198,6 @@ const hundZug=(H,z,dt,t)=>{const v=Math.abs(z.v||0),L=(a,b,q)=>a+(b-a)*q,q=1-Mat
  H.rute.rotation.z=Math.sin(t*(a?16:13))*(a?.35:.6);H.rute.rotation.x=L(H.rute.rotation.x,a?.6:0,q);
  H.kopf.rotation.x=(s?-.3:0)-H.k.rotation.x*.6+(z.bell>0?-.35*Math.abs(Math.sin(z.bell*14)):0)+Math.sin(t*2.2)*.03;H.kopf.rotation.z=s?Math.sin(t*1.3)*.16:0;
  H.ohr.forEach((o,i)=>{const x=i?1:-1;o.rotation.z=x*(.12+(a||z.luft?.5+Math.sin(H.ph*2)*.35:0)+(z.wind||0)*.9);o.rotation.x=(z.wind||0)*.5});H.zunge.scale.y=1+Math.sin(t*11)*.12*(a?1:.6)};
-return{baueFigur,baueHund,hundZug}}
+return{baueFigur,baueMama,baueHund,hundZug}}
 // Zweites Exemplar einer Figur, das alle Bewegungen mitmacht (Spiegelbild)
 const doppel=F=>{const g=F.g.clone(true),a=[],b=[];F.g.traverse(o=>a.push(o));g.traverse(o=>b.push(o));const paar=F.glieder.slice(1).map(o=>[o,b[a.indexOf(o)]]);return{g,mit(){for(const [p,q] of paar){q.position.copy(p.position);q.quaternion.copy(p.quaternion);q.scale.copy(p.scale);q.visible=p.visible}}}};
