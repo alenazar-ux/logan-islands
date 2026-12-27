@@ -1,0 +1,39 @@
+{
+ "name": "Logan Islands",
+ "short_name": "Logan Islands",
+ "description": "Parkour-Abenteuer mit Logan, Braiden und Nilah: 17 Inseln vom Raketenfass bis zum Sternenflug, mit Lernaufgaben am Tor.",
+ "lang": "de",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#1b1210",
+ "theme_color": "#1b1210",
+ "categories": [
+  "games",
+  "kids"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

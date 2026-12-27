@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Parkour-Abenteuer mit Logan, Braiden und Nilah: 17 Inseln vom Raketenfass bis zum Sternenflug, mit Lernaufgaben am Tor.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Logan Islands">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Logan Islands">
+<meta property="og:description" content="Parkour-Abenteuer mit Logan, Braiden und Nilah: 17 Inseln vom Raketenfass bis zum Sternenflug, mit Lernaufgaben am Tor.">
+<meta property="og:image" content="https://alenazar-ux.github.io/logan-islands/cover.jpg">
+<meta property="og:url" content="https://alenazar-ux.github.io/logan-islands/">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Logan Islands</title>
+<meta name="theme-color" content="#1b1210">
+<style>
+@font-face{font-family:Skranji;font-weight:700;src:url(skranji.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(barlow.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--sand:#ffe9c9;--glut:#ff8a2b;--nacht:#1b1210}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--nacht);color:var(--sand);font:600 17px/1.3 Barlow,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#stage{position:fixed;left:0;top:0;overflow:hidden;transform-origin:0 0;touch-action:none}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+h1,h2{font:700 40px/1 Skranji,Barlow,sans-serif;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #7fe9ff;outline-offset:3px}
+.knopf{position:absolute;bottom:14px;width:64px;height:64px;border:2px solid #ffe9c9aa;border-radius:50%;background:#1b121040;display:grid;place-items:center;padding:0;touch-action:none;transition:opacity .6s}
+.knopf svg{width:28px;fill:var(--sand);pointer-events:none}.knopf.an{background:#ff8a2bcc}
+.blass .knopf{opacity:.24}.blass .knopf.an{opacity:1}.tast .knopf{opacity:0}
+#zone{position:absolute;inset:0;touch-action:none}
+#kl{left:max(16px,var(--sl))}#kr{left:calc(max(16px,var(--sl)) + 86px)}#ks{right:max(16px,var(--sr))}#kt{right:calc(max(16px,var(--sr)) + 82px)}
+#hud{position:absolute;top:14px;left:max(18px,var(--sl));display:flex;align-items:center;gap:16px;pointer-events:none;filter:drop-shadow(0 1px 3px #000a)}
+#hud div{display:flex;gap:4px;align-items:center}#herzen svg{width:25px}#steine svg{width:15px}#hud path{fill:#0005;stroke:var(--sand);stroke-width:1.6}#herzen .an{fill:#ff4b3a}#steine .an{fill:#5fe6ff}
+#gold{font-size:20px;font-variant-numeric:tabular-nums}#gold i{width:15px;height:15px;border-radius:50%;background:#ffc23a;border:2px solid #a86a10}
+#hud #tank{width:110px;height:12px;border:2px solid var(--sand);border-radius:7px;background:#0006;overflow:hidden}#hud #tank i{height:100%;background:linear-gradient(90deg,#ff5a1a,#ffd23f)}#tank.leer{animation:an .25s infinite alternate}@keyframes an{to{border-color:#ff3a1a}}
+#ruf{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);max-width:min(620px,56%);text-align:center;font-size:clamp(19px,5.4vmin,34px);line-height:1.15;text-shadow:0 2px 8px #000,0 0 2px #000;pointer-events:none}
+#ruf b{display:block;font:700 .72em Skranji,sans-serif;color:var(--glut)}#ruf.pop{animation:auf .25s}@keyframes auf{from{opacity:0;translate:0 10px}}
+.go{font:700 25px/1 Skranji,sans-serif;min-height:58px;padding:0 28px;border:0;border-radius:10px;background:var(--glut);color:#2a1006}
+.go:active{transform:translateY(2px)}.zwei{background:#ffe9c926;color:var(--sand);font-size:19px;min-height:50px;padding:0 18px}
+.ecke{position:absolute;top:12px;right:max(16px,var(--sr));display:flex;gap:8px;z-index:3}.ecke button{min-height:44px;padding:0 14px;border:0;border-radius:9px;background:#1b1210a6;font-size:15px}
+#pause{width:44px;padding:0;display:grid;place-items:center}#pause svg{width:18px;fill:var(--sand)}.spielt .ecke button:not(#pause){display:none}.spielt #pause{background:#1b121055}
+#cover{position:absolute;inset:0;overflow:hidden;background:#1c78c0}#cover::before{content:"";position:absolute;inset:-40px;background:url(cover.jpg) center 30%/cover;filter:blur(22px) brightness(.72)}#cover h1{position:absolute;inset:0;display:flex;justify-content:center}#cover img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;box-shadow:0 0 40px #000a}#cover .go{position:absolute;left:calc(50% + 33.3vmin + (50% - 33.3vmin)/2);top:50%;transform:translate(-50%,-50%);font-size:clamp(26px,8vmin,40px);min-height:66px;padding:0 32px;border:4px solid #160c1a}#stage:has(#cover:not([hidden])) .ecke,#stage:has(#quiz:not([hidden])) .ecke{display:none}#cover .go:active{transform:translate(-50%,-48%)}@media (max-aspect-ratio:5/4) and (pointer:fine){#cover .go{left:50%;top:auto;bottom:4%;transform:translateX(-50%)}}
+#start{position:absolute;inset:0}#start h1{position:absolute;left:max(20px,var(--sl));top:16px;font-size:clamp(24px,7.6vmin,46px);text-shadow:0 2px 8px #000}
+#nr{font-size:18px;text-shadow:0 1px 5px #000}#lname{font:700 clamp(28px,9vmin,54px)/1 Skranji,sans-serif;text-shadow:0 3px 10px #000}#punkte{display:flex;gap:5px;flex-wrap:wrap}#punkte i{width:15px;height:15px;border-radius:50%;background:#1b1210aa;border:2px solid var(--sand)}#punkte .da{background:var(--glut)}#punkte .jetzt{background:#7fe9ff;box-shadow:0 0 8px #7fe9ff}
+#dran{position:absolute;left:max(18px,var(--sl));bottom:14px;width:min(38%,380px);background:#1b1210b8;border-radius:10px;padding:10px 14px 12px}#dran b{display:block;font:700 clamp(20px,5.8vmin,30px)/1.1 Skranji,sans-serif;color:var(--glut)}#dran span{font-size:14px;line-height:1.25;display:block;margin-top:3px}
+#seite{position:absolute;right:max(16px,var(--sr));bottom:14px;width:min(46%,470px);display:grid;gap:8px}
+#wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#wahl button{position:relative;text-align:left;border:2px solid transparent;border-radius:10px;padding:8px 12px;color:#fff}#wahl b{display:block;font:700 19px/1.1 Skranji,sans-serif}#wahl span{font-size:13px;line-height:1.2;display:block}#wahl i{position:absolute;right:10px;top:8px;font-style:normal;font-size:13px;color:#a8f2ff}
+#wahl .w0{background:linear-gradient(100deg,#7a3516,#c9703a)}#wahl .w1{background:linear-gradient(100deg,#6b2c3c,#b4596a)}#wahl .w2{background:linear-gradient(100deg,#16302f,#2f6a5e)}#wahl .w3{background:linear-gradient(100deg,#1c4a24,#5c9438)}#wahl .w4{background:linear-gradient(100deg,#1c4a78,#5a9cc4)}#wahl .w5{background:linear-gradient(100deg,#3a1414,#c4401a)}#wahl [aria-pressed=true]{border-color:#fff}
+.tafel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(540px,88%);padding:24px 26px 26px;border-radius:14px;background:#1b1210e8;max-height:96%;overflow:auto}.tafel h2{font-size:clamp(26px,8vmin,42px)}.tafel p{margin:10px 0 18px}.zeile{display:flex;flex-wrap:wrap;gap:10px}
+#quiz{text-align:center;width:min(620px,92%);padding:14px 20px 8px}#quiz h2{font-size:clamp(22px,6.6vmin,36px)}#qk{color:var(--glut)}#qb{margin:8px 0}#qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}#qa button{min-height:52px;border:0;border-radius:10px;background:var(--sand);color:#2a1006;font-size:22px}#qa .gut{background:#4fd07a}#qa .falsch{background:#6a5a52;color:#cbb}#quiz p{margin:8px 0 4px;min-height:1.3em}.reihe{font-size:34px}.form{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:330px;margin:auto}#quiz:has(#qb svg[role]){display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center}#quiz:has(#qb svg[role]) :is(#qk,h2,p){grid-column:1/-1}
+#lade{position:absolute;inset:0;background:var(--nacht);display:grid;place-items:center;font:700 32px Skranji,sans-serif;z-index:4}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <canvas id="c" aria-label="Logan Islands"></canvas>
+ <div id="spiel" hidden><div id="zone"></div>
+  <button class="knopf" id="kl" data-k="l" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M16 3v18L4 12z"/></svg></button><button class="knopf" id="kr" data-k="r" aria-label="Vorwärts"><svg viewBox="0 0 24 24"><path d="M8 3v18l12-9z"/></svg></button>
+  <button class="knopf" id="kt" data-k="t" aria-label="Schießen" hidden><svg viewBox="0 0 24 24"><path d="M5 2l4 7v4c0 1 1 2 2 2v7h3v-7c1 0 2-1 2-2V9l4-7-3-1-4 7h-1L8 1z"/></svg></button><button class="knopf" id="ks" data-k="s" aria-label="Springen"><svg viewBox="0 0 24 24"><path d="M12 3l9 10h-5.500v8h-7v-8H3z"/></svg></button>
+  <div id="hud"><div id="herzen"></div><div id="steine"></div><div id="gold"><i></i><span id="mz">0</span></div><div id="tank" hidden><i></i></div></div></div>
+ <div id="ruf" role="status"></div>
+ <section id="cover"><h1><img src="cover.jpg" alt="Logan Islands"></h1><button class="go" id="spielen">Spielen</button></section>
+ <section id="start" hidden><div id="dran" role="status"></div><div id="seite"><div id="nr"></div><div id="lname"></div><div id="punkte"></div><button class="go" id="los">Los!</button></div></section>
+ <section class="tafel" id="ziel" hidden><h2 id="zt"></h2><p id="zp"></p><div class="zeile"><button class="go" id="weiter"></button><button class="go zwei" id="noch">Nochmal</button><button class="go zwei" id="menue">Auswahl</button></div></section>
+ <section class="tafel" id="quiz" hidden><div id="qk"></div><h2 id="qf"></h2><div id="qb"></div><div id="qa"></div><p id="qh" role="status"></p></section>
+ <section class="tafel" id="halt" hidden><h2>Pause</h2><p>Links und rechts laufen, Pfeil nach oben springt. In der Luft noch einmal springen gibt den eigenen Trick.</p><div class="zeile"><button class="go" id="fort">Weiter</button><button class="go zwei" id="nochmal">Von vorn</button><button class="go zwei" id="raus">Auswahl</button></div></section>
+ <div class="ecke"><button id="pause" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button id="k4">Bild: Auto</button><button id="ton">Ton aus</button><button id="voll">Vollbild</button></div>
+ <div id="lade" hidden>Insel wird gebaut …</div>
+</div>
+<script src="three.min.js"></script><script src="matter.min.js"></script><script src="gsap.min.js"></script><script src="figuren.js"></script><script src="stimmen.js"></script><script src="spiel.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
