@@ -30,11 +30,11 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 h1,h2{font:700 40px/1 Skranji,Barlow,sans-serif;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #7fe9ff;outline-offset:3px}
-.knopf{position:absolute;bottom:14px;width:64px;height:64px;border:2px solid #ffe9c9aa;border-radius:50%;background:#1b121040;display:grid;place-items:center;padding:0;touch-action:none;transition:opacity .6s}
-.knopf svg{width:28px;fill:var(--sand);pointer-events:none}.knopf.an{background:#ff8a2bcc}
-.blass .knopf{opacity:.24}.blass .knopf.an{opacity:1}.tast .knopf{opacity:0}
+.knopf{position:absolute;bottom:16px;width:82px;height:82px;border:3px solid #160c1a;border-radius:50%;background:#ff8a2b;box-shadow:0 5px 0 #a8460e;display:grid;place-items:center;padding:0;touch-action:none}
+.knopf svg{width:38px;fill:#160c1a;pointer-events:none}.knopf.an{background:#ffd27a;transform:translateY(4px);box-shadow:0 1px 0 #a8460e}#kt{background:#5fe6ff;box-shadow:0 5px 0 #1f7f98}#kt.an{background:#c8f8ff}
+.tast .knopf{opacity:0}
 #zone{position:absolute;inset:0;touch-action:none}
-#kl{left:max(16px,var(--sl))}#kr{left:calc(max(16px,var(--sl)) + 86px)}#ks{right:max(16px,var(--sr))}#kt{right:calc(max(16px,var(--sr)) + 82px)}
+#kl{left:max(18px,var(--sl))}#kr{left:calc(max(18px,var(--sl)) + 108px)}#ks{right:max(18px,var(--sr))}#kt{right:calc(max(18px,var(--sr)) + 104px);bottom:44px}
 #hud{position:absolute;top:14px;left:max(18px,var(--sl));display:flex;align-items:center;gap:16px;pointer-events:none;filter:drop-shadow(0 1px 3px #000a)}
 #hud div{display:flex;gap:4px;align-items:center}#herzen svg{width:25px}#steine svg{width:15px}#hud path{fill:#0005;stroke:var(--sand);stroke-width:1.6}#herzen .an{fill:#ff4b3a}#steine .an{fill:#5fe6ff}
 #gold{font-size:20px;font-variant-numeric:tabular-nums}#gold i{width:15px;height:15px;border-radius:50%;background:#ffc23a;border:2px solid #a86a10}

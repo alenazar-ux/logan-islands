@@ -756,7 +756,8 @@ const musik=()=>{if(!ac||ph=='pause')return;if(!mb){mb=ac.createGain();mb.gain.v
 // ---------- Steuerung
 const key={l:0,r:0,s:0,t:0};let puffer=0,tpuffer=0;const fin=new Map;
 const tasten=()=>{const v={l:0,r:0,s:0,t:0};for(const k of fin.values())if(k)v[k]=1;if(v.s&&!key.fs)puffer=.15;if(v.t&&!key.ft)tpuffer=.15;key.fs=v.s;key.fl=v.l;key.fr=v.r;key.ft=v.t;for(const [i,k] of [['kl','l'],['kr','r'],['ks','s'],['kt','t']])$(i).classList.toggle('an',!!v[k])};
-const welcher=e=>{const o=document.elementFromPoint(e.clientX,e.clientY),b=o?.closest?.('.knopf');if(b)return b.dataset.k;if(o?.id!='zone')return null;const q=innerHeight>innerWidth&&grob,x=q?e.clientY:e.clientX,W=q?innerHeight:innerWidth,l=$('kl'),r2=$('kr');return x>W*.5?'s':x<(l.offsetLeft+l.offsetWidth+r2.offsetLeft)/2?'l':'r'};
+// Der nächste Knopf zählt, auch wenn man knapp daneben tippt; weit weg passiert nichts
+const welcher=e=>{const q=innerHeight>innerWidth&&grob,x=q?e.clientY:e.clientX,y=q?innerWidth-e.clientX:e.clientY;let b=null,bd=1e9;for(const [i,k] of [['kl','l'],['kr','r'],['ks','s'],['kt','t']]){const o=$(i);if(o.hidden)continue;const r2=o.offsetWidth/2,d=Math.hypot(x-o.offsetLeft-r2,y-o.offsetTop-r2);if(d<bd&&d<r2*2.1){bd=d;b=k}}return b};
 $('spiel').addEventListener('pointerdown',e=>{e.preventDefault();$('spiel').classList.remove('tast');try{e.target.releasePointerCapture?.(e.pointerId)}catch{}fin.set(e.pointerId,welcher(e));tasten()});
 addEventListener('pointermove',e=>{if(fin.has(e.pointerId)){const a=fin.get(e.pointerId),k=welcher(e);if(a=='s'||a=='t'||k==a)return;if(k!='s'&&k!='t'){fin.set(e.pointerId,k);tasten()}}});
 for(const n of ['pointerup','pointercancel'])addEventListener(n,e=>{if(fin.delete(e.pointerId))tasten()});
